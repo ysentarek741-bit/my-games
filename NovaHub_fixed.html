@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Nova Hub</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,"Cairo",sans-serif;background:#080a12;color:#fff}
+button,input{font:inherit}.app{max-width:520px;min-height:100vh;margin:auto;background:linear-gradient(180deg,#11162a,#080a12);padding-bottom:82px}
+.splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 30%,#303968,#090b14 68%);display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;transition:.35s}
+.splash.hide{opacity:0;pointer-events:none}.splashBox{width:100%;max-width:430px}.star{font-size:55px}.splash h1{font-size:27px;line-height:1.6;margin:12px 0}.splash p{color:#b9bfd6;margin:0 0 15px}.designer{font-size:18px;font-weight:700;margin-bottom:28px}.start{border:0;border-radius:18px;padding:15px 28px;background:#635cf0;color:#fff;font-weight:800;box-shadow:0 10px 28px #635cf055}
+header{height:72px;padding:15px 17px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:24px;font-weight:800}.logo span{opacity:.55}.menu{border:0;background:#191e30;color:#fff;border-radius:13px;width:43px;height:43px}
+.page{display:none;padding:12px 16px}.page.active{display:block}.hero{padding:23px;border-radius:24px;background:linear-gradient(135deg,#2a3565,#171b31)}.hero h1{margin:0 0 8px;font-size:27px}.hero p{margin:0;color:#c9cde0;line-height:1.7}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.tile,.game{border:1px solid #252c45;background:#151a2c;border-radius:19px;padding:16px}.tile{cursor:pointer}.emoji{font-size:32px}.tile b,.game b{display:block;margin-top:8px}.muted{color:#969db8;font-size:13px}
+.title{display:flex;align-items:center;justify-content:space-between;margin:7px 1px 12px}.title h2{margin:0;font-size:20px}
+.chat{height:calc(100vh - 170px);min-height:480px;border:1px solid #252b40;border-radius:22px;overflow:hidden;background:#0e1321;display:flex;flex-direction:column}.messages{flex:1;padding:15px;overflow:auto}.msg{max-width:82%;padding:11px 14px;border-radius:17px;margin:8px 0;line-height:1.6;font-size:14px}.bot{background:#1c2336}.me{background:#6159ed;margin-right:auto}.input{display:flex;gap:7px;padding:10px;background:#0a0e19;border-top:1px solid #252b40}.input input{flex:1;min-width:0;border:0;outline:0;background:#181e30;color:#fff;border-radius:14px;padding:13px}.send{width:48px;border:0;border-radius:14px;background:#625bf0;color:#fff}
+.search{width:100%;border:1px solid #292f47;background:#121727;color:#fff;border-radius:15px;padding:13px;outline:0}.games{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}.game{min-height:120px;cursor:pointer}.gicon{font-size:33px}
+nav{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);height:76px;background:#0d111ddd;backdrop-filter:blur(14px);border-top:1px solid #252b40;display:flex}
+nav button{flex:1;border:0;background:transparent;color:#7f87a3}.navIcon{display:block;font-size:23px;margin-bottom:3px}nav button.active{color:#fff}
+.toast{position:fixed;z-index:200;bottom:92px;left:50%;transform:translateX(-50%);background:#252b40;padding:11px 15px;border-radius:13px;display:none;font-size:13px}
+</style>
+</head>
+<body>
+<div class="splash" id="splash">
+ <div class="splashBox">
+  <div class="star">✨</div>
+  <h1>مرحبًا، هل أنت جاهز لأفضل تجربة لك؟</h1>
+  <p>دردشة AI وألعاب كثيرة في تطبيق واحد.</p>
+  <div class="designer">من المصمم يـ❤️‍🔥ــاسـيـ⭐ـن</div>
+  <button class="start" id="startBtn">ابدأ المغامرة 🚀</button>
+ </div>
+</div>
+
+<div class="app">
+<header><div class="logo">Nova<span>Hub</span> ✦</div><button class="menu" id="menuBtn">☰</button></header>
+
+<section class="page active" id="home">
+ <div class="hero"><h1>مرحبًا بك 👋</h1><p>اختر ما تريد واستمتع بتجربة Nova Hub.</p></div>
+ <div class="tiles">
+  <div class="tile" data-go="ai"><div class="emoji">🤖</div><b>الدردشة</b><small class="muted">تحدث مع AI</small></div>
+  <div class="tile" data-go="games"><div class="emoji">🎮</div><b>الألعاب</b><small class="muted">120 لعبة</small></div>
+ </div>
+</section>
+
+<section class="page" id="ai">
+ <div class="title"><h2>🤖 الدردشة</h2><span class="muted">AI</span></div>
+ <div class="chat">
+  <div class="messages" id="messages"><div class="msg bot">أهلاً! 👋 أنا Nova AI التجريبي. اكتب رسالتك.</div></div>
+  <div class="input"><input id="chatInput" placeholder="اكتب رسالتك..."><button class="send" id="sendBtn">➤</button></div>
+ </div>
+</section>
+
+<section class="page" id="games">
+ <div class="title"><h2>🎮 الألعاب</h2><span class="muted">120 لعبة</span></div>
+ <input class="search" id="gameSearch" placeholder="🔎 ابحث عن لعبة...">
+ <div class="games" id="gamesList"></div>
+</section>
+</div>
+
+<nav>
+ <button class="active" data-page="home"><span class="navIcon">🏠</span>الرئيسية</button>
+ <button data-page="ai"><span class="navIcon">🤖</span>الدردشة</button>
+ <button data-page="games"><span class="navIcon">🎮</span>الألعاب</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const icons=["🧩","🚀","🏎️","⚽","🧠","🐍","🧱","👾","♟️","🎯","🪐","🏹"];
+const names=["سباق السرعة","مغامرة الفضاء","كرة القدم","الثعبان","ألغاز ذكية","كسر الطوب","المتاهة","تصويب النجوم","الشطرنج","صيد الهدف","حرب الكواكب","الرامي"];
+const games=Array.from({length:120},(_,i)=>({name:names[i%names.length]+" "+(i+1),icon:icons[i%icons.length]}));
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+$("startBtn").addEventListener("click",()=>{
+ $("splash").classList.add("hide");
+ setTimeout(()=>$("splash").style.display="none",380);
+});
+
+function render(list){
+ $("gamesList").innerHTML=list.map(g=>`<div class="game" data-game="${g.name}"><div class="gicon">${g.icon}</div><b>${g.name}</b><small class="muted">اضغط للعب</small></div>`).join("");
+ document.querySelectorAll(".game").forEach(g=>g.addEventListener("click",()=>toast("🎮 "+g.dataset.game+" — اللعبة التجريبية جاهزة")));
+}
+$("gameSearch").addEventListener("input",e=>{
+ const q=e.target.value.trim().toLowerCase();
+ render(games.filter(g=>g.name.toLowerCase().includes(q)));
+});
+
+function escape(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+function send(){
+ const input=$("chatInput"),text=input.value.trim();if(!text)return;
+ $("messages").innerHTML+=`<div class="msg me">${escape(text)}</div>`;
+ input.value="";
+ setTimeout(()=>{
+  let r="فهمت 👍 أنا نسخة تجريبية من Nova AI.";
+  if(/سلام|مرحبا|اهلا|أهلا/i.test(text))r="أهلاً وسهلاً! 😄";
+  else if(/اسمك/i.test(text))r="اسمي Nova AI 🤖";
+  else if(/لعبة|العاب|ألعاب/i.test(text))r="اذهب إلى قسم 🎮 الألعاب وستجد 120 لعبة تجريبية.";
+  $("messages").innerHTML+=`<div class="msg bot">${r}</div>`;
+  $("messages").scrollTop=$("messages").scrollHeight;
+ },450);
+}
+$("sendBtn").addEventListener("click",send);
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+$("menuBtn").addEventListener("click",()=>toast("استخدم القائمة السفلية للتنقل 👇"));
+
+function toast(t){const x=$("toast");x.textContent=t;x.style.display="block";clearTimeout(window.t);window.t=setTimeout(()=>x.style.display="none",1800)}
+render(games);
+</script>
+</body>
+</html>
